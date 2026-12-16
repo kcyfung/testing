@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Professional CV Builder</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+
+<script defer src="script.js"></script>
+</head>
+
+<body>
+
+<header class="top-bar">
+
+    <div class="logo">
+        CV Builder Pro
+    </div>
+
+    <div class="top-controls">
+
+        <select id="templateSelect">
+
+            <option value="corporate">
+                Corporate Template
+            </option>
+
+            <option value="academic">
+                Academic Template
+            </option>
+
+        </select>
+
+        <button id="darkModeBtn">
+            Dark Mode
+        </button>
+
+        <button id="downloadPdfBtn">
+            Download PDF
+        </button>
+
+        <button id="downloadDocxBtn">
+            Download Word
+        </button>
+
+    </div>
+
+</header>
+
+<div class="main-container">
+
+    <!-- ================================= -->
+    <!-- LEFT PANEL -->
+    <!-- ================================= -->
+
+    <aside class="form-panel">
+
+        <h2>
+            CV Information
+        </h2>
+
+        <!-- PERSONAL DETAILS -->
+
+        <section class="form-section">
+
+            <h3>
+                Personal Information
+            </h3>
+
+            <input
+                type="text"
+                id="fullName"
+                placeholder="Full Name">
+
+            <input
+                type="text"
+                id="jobTitle"
+                placeholder="Professional Title">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email">
+
+            <input
+                type="text"
+                id="phone"
+                placeholder="Phone">
+
+            <input
+                type="text"
+                id="location"
+                placeholder="Location">
+
+            <input
+                type="text"
+                id="linkedin"
+                placeholder="LinkedIn URL">
+
+            <input
+                type="text"
+                id="website"
+                placeholder="Website">
+
+            <input
+                type="file"
+                id="photoUpload"
+                accept="image/*">
+
+            <textarea
+                id="summary"
+                rows="6"
+                placeholder="Professional Summary">
+            </textarea>
+
+        </section>
+
+        <!-- EDUCATION -->
+
+        <section class="form-section">
+
+            <div class="section-header">
+
+                <h3>
+                    Education
+                </h3>
+
+                <button
+                    class="add-btn"
+                    id="addEducationBtn"
+                    type="button">
+
+                    + Add
+
+                </button>
+
+            </div>
+
+            <div id="educationContainer">
+
+            </div>
+
+        </section>
+
+        <!-- EXPERIENCE -->
+
+        <section class="form-section">
+
+            <div class="section-header">
+
+                <h3>
+                    Work Experience
+                </h3>
+
+                <button
+                    class="add-btn"
+                    id="addExperienceBtn"
+                    type="button">
+
+                    + Add
+
+                </button>
+
+            </div>
+
+            <div id="experienceContainer">
+
+            </div>
+
+        </section>
+
+        <!-- PROJECTS -->
+
+        <section class="form-section">
+
+            <div class="section-header">
+
+                <h3>
+                    Projects
+                </h3>
+
+                <button
+                    class="add-btn"
+                    id="addProjectBtn"
+                    type="button">
+
+                    + Add
+
+                </button>
+
+            </div>
+
+            <div id="projectContainer">
+
+            </div>
+
+        </section>
+
+        <!-- SKILLS -->
+
+        <section class="form-section">
+
+            <h3>
+
+                Skills
+
+            </h3>
+
+            <textarea
+                id="skills"
+                rows="6"
+                placeholder="Python, R, SQL, Bioinformatics, Data Analysis">
+            </textarea>
+
+        </section>
+
+        <!-- CERTIFICATIONS -->
+
+        <section class="form-section">
+
+            <h3>
+
+                Certifications
+
+            </h3>
+
+            <textarea
+                id="certifications"
+                rows="5"
+                placeholder="List certifications">
+            </textarea>
+
+        </section>
+
+    </aside>
+
+    <!-- ================================= -->
+    <!-- CV PREVIEW -->
+    <!-- ================================= -->
+
+    <main class="preview-panel">
+
+        <div id="cvPreview"
+             class="cv-preview corporate-template">
+
+            <!-- HEADER -->
+
+            <div class="cv-header">
+
+                <div class="profile-image-container">
+
+                    <img
+                        id="previewPhoto"
+                        src=""
+                        alt="Profile Image">
+
+                </div>
+
+                <div class="header-content">
+
+                    <h1 id="previewName">
+
+                        Your Name
+
+                    </h1>
+
+                    <h2 id="previewTitle">
+
+                        Professional Title
+
+                    </h2>
+
+                    <div id="previewContact">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SUMMARY -->
+
+            <section class="cv-section">
+
+                <h3>
+                    Professional Summary
+                </h3>
+
+                <p id="previewSummary">
+
+                </p>
+
+            </section>
+
+            <!-- EXPERIENCE -->
+
+            <section class="cv-section">
+
+                <h3>
+                    Experience
+                </h3>
+
+                <div id="previewExperience">
+
+                </div>
+
+            </section>
+
+            <!-- EDUCATION -->
+
+            <section class="cv-section">
+
+                <h3>
+                    Education
+                </h3>
+
+                <div id="previewEducation">
+
+                </div>
+
+            </section>
+
+            <!-- PROJECTS -->
+
+            <section class="cv-section">
+
+                <h3>
+
+                    Projects
+
+                </h3>
+
+                <div id="previewProjects">
+
+                </div>
+
+            </section>
+
+            <!-- SKILLS -->
+
+            <section class="cv-section">
+
+                <h3>
+
+                    Skills
+
+                </h3>
+
+                <div id="previewSkills">
+
+                </div>
+
+            </section>
+
+            <!-- CERTIFICATIONS -->
+
+            <section class="cv-section">
+
+                <h3>
+
+                    Certifications
+
+                </h3>
+
+                <div id="previewCertifications">
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<footer>
+
+    <p>
+
+        Professional CV Builder
+        | Corporate & Academic Templates
+        | PDF & Word Export
+
+    </p>
+
+</footer>
+
+</body>
+</html>

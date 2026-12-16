@@ -1,0 +1,415 @@
+:root{
+    --primary:#1f4e79;
+    --secondary:#f4f7fb;
+    --text:#222;
+    --border:#d9d9d9;
+    --card:#ffffff;
+    --accent:#0b7dda;
+    --shadow:0 4px 14px rgba(0,0,0,0.08);
+}
+
+body.dark-mode{
+    --primary:#60a5fa;
+    --secondary:#0f172a;
+    --text:#e5e7eb;
+    --border:#334155;
+    --card:#1e293b;
+    --accent:#38bdf8;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--secondary);
+    color:var(--text);
+    min-height:100vh;
+}
+
+/* =====================================
+   TOP BAR
+===================================== */
+
+.top-bar{
+    background:var(--card);
+    box-shadow:var(--shadow);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 25px;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    color:var(--primary);
+}
+
+.top-controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.top-controls select,
+.top-controls button{
+    padding:10px 14px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:var(--primary);
+    color:white;
+    font-weight:600;
+}
+
+.top-controls button:hover{
+    opacity:0.9;
+}
+
+/* =====================================
+   MAIN LAYOUT
+===================================== */
+
+.main-container{
+    display:grid;
+    grid-template-columns:420px 1fr;
+    gap:24px;
+    padding:24px;
+}
+
+/* =====================================
+   FORM PANEL
+===================================== */
+
+.form-panel{
+    background:var(--card);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:24px;
+    overflow-y:auto;
+    max-height:calc(100vh - 120px);
+}
+
+.form-panel h2{
+    margin-bottom:20px;
+}
+
+.form-section{
+    margin-bottom:28px;
+}
+
+.form-section h3{
+    margin-bottom:10px;
+    color:var(--primary);
+}
+
+.form-panel input,
+.form-panel textarea,
+.form-panel select{
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    margin-bottom:12px;
+    background:var(--card);
+    color:var(--text);
+    font-family:inherit;
+}
+
+.form-panel textarea{
+    resize:vertical;
+}
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.add-btn{
+    background:var(--accent);
+    color:white;
+    border:none;
+    border-radius:8px;
+    padding:8px 12px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.add-btn:hover{
+    opacity:0.9;
+}
+
+/* =====================================
+   PREVIEW AREA
+===================================== */
+
+.preview-panel{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+}
+
+.cv-preview{
+    background:white;
+    width:100%;
+    max-width:850px;
+    min-height:1100px;
+    padding:40px;
+    box-shadow:var(--shadow);
+    transition:all 0.3s ease;
+}
+
+/* =====================================
+   CV HEADER
+===================================== */
+
+.cv-header{
+    display:flex;
+    gap:25px;
+    align-items:center;
+    border-bottom:3px solid var(--primary);
+    padding-bottom:20px;
+    margin-bottom:25px;
+}
+
+.profile-image-container{
+    width:120px;
+    height:120px;
+    overflow:hidden;
+    border-radius:50%;
+    border:4px solid var(--primary);
+}
+
+.profile-image-container img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.header-content{
+    flex:1;
+}
+
+.header-content h1{
+    font-size:34px;
+    color:var(--primary);
+    margin-bottom:5px;
+}
+
+.header-content h2{
+    font-weight:500;
+    margin-bottom:12px;
+}
+
+#previewContact{
+    font-size:14px;
+    line-height:1.7;
+}
+
+/* =====================================
+   CV SECTIONS
+===================================== */
+
+.cv-section{
+    margin-bottom:24px;
+}
+
+.cv-section h3{
+    color:var(--primary);
+    border-bottom:2px solid var(--primary);
+    padding-bottom:6px;
+    margin-bottom:12px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    font-size:15px;
+}
+
+.cv-section p{
+    line-height:1.7;
+}
+
+.cv-item{
+    margin-bottom:15px;
+}
+
+.cv-item h4{
+    font-size:17px;
+    margin-bottom:4px;
+}
+
+.cv-item .meta{
+    color:#666;
+    font-size:13px;
+    margin-bottom:5px;
+}
+
+.skill-tag{
+    display:inline-block;
+    background:var(--secondary);
+    border:1px solid var(--border);
+    padding:6px 10px;
+    border-radius:20px;
+    font-size:13px;
+    margin:4px;
+}
+
+/* =====================================
+   CORPORATE TEMPLATE
+===================================== */
+
+.corporate-template{
+    background:white;
+    color:#222;
+}
+
+.corporate-template .cv-header{
+    border-color:#1f4e79;
+}
+
+.corporate-template h1,
+.corporate-template h3{
+    color:#1f4e79;
+}
+
+/* =====================================
+   ACADEMIC TEMPLATE
+===================================== */
+
+.academic-template{
+    background:white;
+    color:#111;
+    font-family:Georgia, serif;
+}
+
+.academic-template h1{
+    color:#000;
+    font-family:Georgia, serif;
+}
+
+.academic-template h3{
+    color:#000;
+    border-bottom:1px solid #000;
+}
+
+.academic-template .cv-header{
+    border-bottom:1px solid #000;
+}
+
+.academic-template .profile-image-container{
+    border-radius:0;
+    border:1px solid #000;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#777;
+}
+
+/* =====================================
+   DYNAMIC CARDS
+===================================== */
+
+.dynamic-card{
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:15px;
+    margin-bottom:15px;
+    background:var(--secondary);
+}
+
+.dynamic-card input,
+.dynamic-card textarea{
+    margin-bottom:10px;
+}
+
+.remove-btn{
+    background:#dc2626;
+    color:white;
+    border:none;
+    padding:7px 10px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media(max-width:1200px){
+
+    .main-container{
+        grid-template-columns:1fr;
+    }
+
+    .form-panel{
+        max-height:none;
+    }
+
+    .preview-panel{
+        width:100%;
+    }
+}
+
+@media(max-width:768px){
+
+    .top-bar{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .cv-preview{
+        padding:20px;
+    }
+
+    .cv-header{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .header-content h1{
+        font-size:28px;
+    }
+}
+
+/* =====================================
+   PRINT
+===================================== */
+
+@media print{
+
+    body{
+        background:white;
+    }
+
+    .top-bar,
+    .form-panel,
+    footer{
+        display:none;
+    }
+
+    .preview-panel{
+        width:100%;
+    }
+
+    .cv-preview{
+        box-shadow:none;
+        margin:0;
+        max-width:100%;
+        width:100%;
+        min-height:auto;
+    }
+}
